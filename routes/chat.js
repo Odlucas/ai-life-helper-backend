@@ -4,10 +4,11 @@ const ChatHistory = require('../models/ChatHistory');
 
 const router = express.Router();
 
-const configuration = new Configuration({
+const OpenAI = require("openai");
+
+const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
-const openai = new OpenAIApi(configuration);
 
 const SYSTEM_PROMPT = "You are a supportive, friendly AI assistant who helps people with everyday life challenges — such as budgeting, motivation, stress, and relationships. Keep your answers helpful, practical, and encouraging.";
 
